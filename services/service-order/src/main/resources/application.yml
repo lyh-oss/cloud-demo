@@ -1,0 +1,45 @@
+server:
+  port: 8000
+spring:
+  profiles:
+    active: dev
+    include: feign
+  application:
+    name: service-order
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      config:
+        import-check:
+          enabled: false
+        namespace: ${spring.profiles.active:public}
+        #冒号后面是默认
+
+#openfeign配置日志
+logging:
+  level:
+    com.atwang.order.feign: debug
+
+#多文档模式
+---
+spring:
+  config:
+    import:
+      - nacos:common.properties?group=order
+      - nacos:database.properties?group=order
+    activate:
+      on-profile: dev
+---
+jwt:
+  secret: cloud-demo-jwt-secret-key-2024-must-be-at-least-32-characters-long
+  expiration: 86400000
+---
+spring:
+  config:
+    import:
+      - nacos:common.properties?group=order
+      - nacos:database.properties?group=order
+      - nacos:haha.properties?group=order
+    activate:
+      on-profile: test
+

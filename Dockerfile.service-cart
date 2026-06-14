@@ -1,0 +1,25 @@
+# 使用Maven构建
+FROM maven:3.8.6-openjdk-17 AS builder
+
+WORKDIR /app
+
+COPY pom.xml .
+COPY services/service-cart/pom.xml services/service-cart/pom.xml
+COPY model/pom.xml model/pom.xml
+
+RUN mvn dependency:go-offline -q
+
+COPY services/service-cart/src services/service-cart/src
+COPY model/src model/src
+
+RUN mvn package -pl services/service-cart -am -DskipTests -q
+
+FROM openjdk:17-jdk-slim
+
+WORKDIR /app
+
+COPY --from=builder /app/services/service-cart/target/*.jar app.jar
+
+EXPOSE 9001
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -1,0 +1,84 @@
+# ==== IntelliJ / IDEA ====
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+*.iws
+.idea/
+atlassian-ide-plugin.xml
+com_crashsnitch.properties
+
+# ==== Java / Maven ====
+target/
+build/
+**/target/**
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# ==== Eclipse ====
+.settings/
+.project
+.classpath
+
+# ==== VS Code ====
+.vscode/
+
+# ==== Node.js (如有) ====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.bak
+
+# ==== Logs ====
+logs/
+*.log
+
+# ==== Database / Config ====
+*.sqlite
+*.sqlite3
+*.db
+
+# ==== OS ====
+Thumbs.db
+.DS_Store
+ehthumbs.db
+Desktop.ini
+
+# ==== Editor ====
+*~
+*.swp
+*.swo
+*.bak
+
+# ==== Docker ====
+*.dockerignore
+docker-compose.override.yml
+
+# ==== Environment / Secrets ====
+.env
+.env.local
+.env.*.local
+application-*.yml.bak
+application-*.properties.bak
+
+# ==== Temporary ====
+*.tmp
+temp/
+tmp/

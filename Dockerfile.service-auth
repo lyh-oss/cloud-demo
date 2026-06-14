@@ -1,0 +1,33 @@
+# 使用Maven构建
+FROM maven:3.8.6-openjdk-17 AS builder
+
+WORKDIR /app
+
+# 复制pom.xml和源码
+COPY pom.xml .
+COPY services/service-auth/pom.xml services/service-auth/pom.xml
+COPY model/pom.xml model/pom.xml
+
+# 下载依赖（利用缓存）
+RUN mvn dependency:go-offline -q
+
+# 复制源码
+COPY services/service-auth/src services/service-auth/src
+COPY model/src model/src
+
+# 构建JAR包
+RUN mvn package -pl services/service-auth -am -DskipTests -q
+
+# 运行阶段
+FROM openjdk:17-jdk-slim
+
+WORKDIR /app
+
+# 复制构建好的JAR包
+COPY --from=builder /app/services/service-auth/target/*.jar app.jar
+
+# 暴露端口
+EXPOSE 9004
+
+# 启动命令
+ENTRYPOINT ["java", "-jar", "app.jar"]

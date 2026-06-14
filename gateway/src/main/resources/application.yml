@@ -1,0 +1,78 @@
+spring:
+  profiles:
+    include: route
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origin-patterns: '*'
+            allowed-headers: '*'
+            allowed-methods: '*'
+      routes:
+        - id: auth-route
+          uri: lb://service-auth
+          predicates:
+            - Path=/api/auth/**
+        - id: order-route
+          uri: lb://service-order
+          predicates:
+            - Path=/api/orders/**
+        - id: product-route
+          uri: lb://service-product
+          predicates:
+            - Path=/api/client/**
+        - id: upload-route
+          uri: lb://service-product
+          predicates:
+            - Path=/api/upload/**
+        - id: images-route
+          uri: lb://service-product
+          predicates:
+            - Path=/uploads/**
+        - id: cart-route
+          uri: lb://service-cart
+          predicates:
+            - Path=/api/cart/**
+        - id: user-route
+          uri: lb://service-user
+          predicates:
+            - Path=/api/users/**
+        - id: address-route
+          uri: lb://service-user
+          predicates:
+            - Path=/api/addresses/**
+        - id: admin-dashboard-route
+          uri: lb://service-admin
+          predicates:
+            - Path=/api/admin/dashboard
+        - id: admin-statistics-route
+          uri: lb://service-admin
+          predicates:
+            - Path=/api/admin/statistics/**
+        - id: admin-products-route
+          uri: lb://service-product
+          predicates:
+            - Path=/api/admin/products/**
+        - id: admin-categories-route
+          uri: lb://service-product
+          predicates:
+            - Path=/api/admin/categories/**
+        - id: admin-orders-route
+          uri: lb://service-order
+          predicates:
+            - Path=/api/admin/orders/**
+        - id: admin-users-route
+          uri: lb://service-user
+          predicates:
+            - Path=/api/admin/users/**
+        - id: admin-fallback-route
+          uri: lb://service-admin
+          predicates:
+            - Path=/api/admin/**
+server:
+  port: 80
